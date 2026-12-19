@@ -158,7 +158,7 @@ def calc_bbox_tp(
     ).resize(num_pred, num_gt)
 
     cost_matrix = torch.full((num_pred, num_gt), LARGE_COST_VALUE)
-    cost_matrix[iou_matrix > iou_threshold] = -1
+    cost_matrix[iou_matrix >= iou_threshold] = -1
 
     indices = linear_sum_assignment(cost_matrix.numpy())
 
@@ -348,7 +348,7 @@ def calc_layout_tp(
     ).resize(num_pred, num_gt)
 
     cost_matrix = torch.full((num_pred, num_gt), LARGE_COST_VALUE)
-    cost_matrix[iou_matrix > iou_threshold] = -1
+    cost_matrix[iou_matrix >= iou_threshold] = -1
 
     indices = linear_sum_assignment(cost_matrix.numpy())
 
